@@ -1,0 +1,10 @@
+{
+  "id": "no-duplicate-code",
+  "title": "No duplicate code (DRY)",
+  "category": "critical",
+  "severity": "warning",
+  "priority": 900,
+  "applies_to": ["file_write", "file_edit"],
+  "predicate": "runtime.governance.predicates:no_duplicate_code",
+  "remediation": "Extract duplicated logic to a shared helper function or module. DRY principle: each piece of knowledge must have a single, authoritative representation."
+}

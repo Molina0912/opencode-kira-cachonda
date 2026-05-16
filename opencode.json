@@ -1,0 +1,643 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "theme": "tokyonight",
+  "tui": {
+    "scroll_speed": 2,
+    "scroll_acceleration": 1.5,
+    "diff_style": "unified"
+  },
+
+  "model": "opencode/qwen3.6-plus-free",
+  "small_model": "opencode/qwen3.6-plus-free",
+  "default_agent": "zero-errors-agent",
+
+  "autoupdate": true,
+  "share": "manual",
+
+  "instructions": [
+    "C:\\Users\\Angelo\\.config\\opencode\\AGENTS.md",
+    "C:\\Users\\Angelo\\.config\\opencode\\instructions\\*.md",
+    "C:\\Users\\Angelo\\.config\\opencode\\rules\\*.md"
+  ],
+
+  "permission": {
+    "*": "ask",
+    "read": "allow",
+    "grep": "allow",
+    "glob": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "todowrite": "allow",
+    "question": "allow",
+
+    "edit": {
+      "*": "ask",
+      "src/**": "allow",
+      "tests/**": "allow",
+      "docs/**": "allow",
+      "scripts/**": "allow",
+      "*.md": "allow",
+      "*.json": "allow",
+      "*.yaml": "allow",
+      "*.yml": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "node_modules/**": "deny",
+      ".git/**": "deny",
+      "dist/**": "deny",
+      "build/**": "deny"
+    },
+
+    "bash": {
+      "*": "ask",
+      "ls*": "allow",
+      "pwd": "allow",
+      "cd *": "allow",
+      "cat *": "allow",
+      "type *": "allow",
+      "echo *": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git branch*": "allow",
+      "git show*": "allow",
+      "git fetch*": "allow",
+      "npm *": "allow",
+      "pnpm *": "allow",
+      "bun *": "allow",
+      "node *": "allow",
+      "python *": "allow",
+      "python3 *": "allow",
+      "npx *": "allow",
+      "pnpm test*": "allow",
+      "pnpm lint*": "allow",
+      "pnpm build*": "allow",
+      "npm test*": "allow",
+      "npm run lint*": "allow",
+      "npm run build*": "allow",
+      "ruff check*": "allow",
+      "ruff format*": "allow",
+      "mypy *": "allow",
+      "eslint *": "allow",
+      "tsc *": "allow",
+      "git add *": "ask",
+      "git commit *": "ask",
+      "git push *": "deny",
+      "git checkout *": "ask",
+      "rm *": "deny",
+      "rm -rf *": "deny",
+      "sudo *": "deny",
+      "curl *": "ask",
+      "wget *": "ask",
+      "del *": "deny",
+      "rmdir *": "deny"
+    },
+
+    "task": {
+      "*": "allow",
+      "security-auditor": "allow",
+      "static-analyzer": "allow",
+      "code-generator": "allow",
+      "code-integrator": "allow",
+      "test-architect": "allow",
+      "formal-verifier": "allow",
+      "refactor-engineer": "allow",
+      "devops-builder": "allow",
+      "docs-writer": "allow",
+      "regression-validator": "allow",
+      "task-decomposer": "allow",
+      "arbiter-agent": "allow",
+      "research-scout": "allow"
+    },
+
+    "skill": {
+      "*": "allow",
+      "internal-*": "deny",
+      "experimental-*": "ask"
+    },
+
+    "external_directory": {
+      "~/**": "ask",
+      "/tmp/**": "allow",
+      "/var/tmp/**": "allow"
+    }
+  },
+
+  "provider": {
+    "opencode": {
+      "name": "OpenCode MiniMax",
+      "options": {}
+    }
+  },
+
+  "agent": {
+    "build": {
+      "description": "Agente de build principal",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "primary",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "plan": {
+      "description": "Agente planificador",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "primary",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "reviewer": {
+      "description": "Revisor senior de codigo",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "color": "#ff6b6b",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "architect": {
+      "description": "Arquitecto de software",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "color": "#4ecdc4",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "zero-errors-agent": {
+      "description": "Agente Zero Errors - calidad y arquitectura",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "primary",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "master-orchestrator": {
+      "description": "Orquestador maestro para tareas complejas",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "primary",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "code-generator": {
+      "description": "Generador de codigo production-grade",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "security-auditor": {
+      "description": "Auditor de seguridad OWASP Top 10",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "static-analyzer": {
+      "description": "Analizador estatico SAST",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "regression-validator": {
+      "description": "Validador de regression - test pyramid",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "task-decomposer": {
+      "description": "Planificador de tareas complejas DAG",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "code-integrator": {
+      "description": "Integrador de codigo multi-generator",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "test-architect": {
+      "description": "Arquitecto de tests",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "formal-verifier": {
+      "description": "Verificador formal",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "refactor-engineer": {
+      "description": "Ingeniero de refactors",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "devops-builder": {
+      "description": "Builder DevOps CI/CD",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "docs-writer": {
+      "description": "Escritor de documentacion tecnica",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "research-scout": {
+      "description": "Scout de investigacion OSS",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    },
+
+    "arbiter-agent": {
+      "description": "Agente arbitro para conflictos",
+      "model": "opencode/qwen3.6-plus-free",
+      "mode": "subagent",
+      "permission": {
+        "read": "allow",
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "patch": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "todowrite": "allow",
+        "question": "allow",
+        "task": "allow",
+        "skill": "allow"
+      }
+    }
+  },
+
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "gitmcp": {
+      "type": "remote",
+      "url": "https://gitmcp.io/mcp",
+      "enabled": true
+    }
+  },
+
+  "lsp": {},
+
+  "formatter": {
+    "prettier": {
+      "command": ["npx", "prettier", "--write", "$FILE"],
+      "extensions": [
+        ".js",
+        ".ts",
+        ".jsx",
+        ".tsx",
+        ".json",
+        ".md",
+        ".yaml",
+        ".yml"
+      ]
+    },
+    "ruff": {
+      "command": ["ruff", "format", "$FILE"],
+      "extensions": [".py"]
+    }
+  },
+
+  "command": {
+    "test": {
+      "template": "Ejecuta tests con cobertura y propone fixes para fallos.\n\nTests actuales:\n!`pnpm test -- --coverage 2>&1 | tail -50`\n\nEstado git:\n!`git status --porcelain`\n\nAnaliza los fallos y propone fixes concretos.",
+      "description": "Run tests con coverage",
+      "agent": "build"
+    },
+
+    "lint": {
+      "template": "Ejecuta lint y analiza resultados.\n\nResults:\n!`pnpm lint 2>&1 | tail -50`",
+      "description": "Run linter",
+      "agent": "build"
+    },
+
+    "review": {
+      "template": "Revisa los ultimos cambios con `git diff` y reporta:\n- bugs\n- anti-patterns\n- tests faltantes\n- performance hotspots\n\nDiff actual:\n!`git diff --stat`\n\nDiff detallado:\n!`git diff HEAD~5..HEAD`",
+      "description": "Review recent changes",
+      "agent": "reviewer"
+    },
+
+    "verify": {
+      "template": "Verificacion post-cambio obligatoria.\n\nArchivos modificados:\n!`git diff --name-only`\n\nVerificar:\n1. Archivos < 150 lineas\n2. Funciones < 30 lineas\n3. Imports sincronizados\n4. Documentacion actualizada\n5. Tests pasando",
+      "description": "Post-change verification",
+      "agent": "build"
+    },
+
+    "plan-zero-errors": {
+      "template": "Planificar tarea con metodologia Zero Errors.\n\nTarea: $ARGUMENTS\n\nAnalisis:\n- Problema:\n- Edge cases:\n- Restricciones:\n- Decision: solo o subagentes?",
+      "description": "Plan with Zero Errors methodology",
+      "agent": "plan"
+    },
+
+    "deploy-check": {
+      "template": "Checklist pre-deploy.\n\nBranch: !`git branch --show-current`\nCambios: !`git status --porcelain`\nCommits recientes: !`git log --oneline -5`\nTests: !`pnpm test 2>&1 | tail -20`\nLint: !`pnpm lint 2>&1 | tail -20`\nBuild: !`pnpm build 2>&1 | tail -20`\n\nGenera checklist de deploy.",
+      "description": "Pre-deploy checklist",
+      "agent": "build",
+      "subtask": true
+    },
+
+    "security-check": {
+      "template": "Security audit rapido.\n\nArchivos modificados:\n!`git diff --name-only HEAD~5..HEAD`\n\nVerificar:\n- Secrets hardcoded?\n- SQL injection?\n- XSS vulnerabilities?\n- Input sanitization?\n- OWASP Top 10 checks",
+      "description": "Quick security check",
+      "agent": "security-auditor",
+      "subtask": true
+    }
+  },
+
+  "watcher": {
+    "ignore": [
+      "**/.git/**",
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/.venv/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/coverage/**",
+      "**/*.pyc"
+    ]
+  },
+
+  "server": {
+    "port": 4096,
+    "hostname": "127.0.0.1",
+    "mdns": false
+  },
+
+  "compaction": {
+    "auto": true
+  },
+
+  "experimental": {}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "import-budget",
+  "title": "Cap imports per file at 10",
+  "category": "high",
+  "severity": "block",
+  "priority": 800,
+  "applies_to": ["file_write", "file_edit"],
+  "predicate": "runtime.governance.predicates:import_count_limit",
+  "remediation": "Extract a sub-module or invert dependency."
+}

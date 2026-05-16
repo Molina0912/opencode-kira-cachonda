@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adadas.local/schemas/task.schema.json",
+  "title": "Task",
+  "type": "object",
+  "required": ["id", "title", "specialist", "inputs", "acceptance_criteria", "budget"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^T[0-9A-Za-z_-]{1,32}$" },
+    "title": { "type": "string", "maxLength": 60 },
+    "specialist": {
+      "type": "string",
+      "enum": [
+        "code-generator",
+        "code-integrator",
+        "research-scout",
+        "formal-verifier",
+        "static-analyzer",
+        "refactor-engineer",
+        "devops-builder",
+        "docs-writer",
+        "security-auditor",
+        "test-architect",
+        "regression-validator",
+        "arbiter-agent",
+        "stop-and-ask"
+      ]
+    },
+    "skills_required": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "inputs": { "type": "object" },
+    "expected_outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 10
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 15
+    },
+    "budget": {
+      "type": "object",
+      "required": ["steps", "wall_seconds"],
+      "properties": {
+        "steps": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "wall_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 }
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^T[0-9A-Za-z_-]{1,32}$" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

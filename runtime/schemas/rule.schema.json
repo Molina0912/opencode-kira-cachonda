@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adadas.local/schemas/rule.schema.json",
+  "title": "Rule",
+  "type": "object",
+  "required": ["id", "title", "severity", "priority", "applies_to", "predicate"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{2,63}$" },
+    "title": { "type": "string", "maxLength": 120 },
+    "category": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["block", "warn", "info"]
+    },
+    "priority": { "type": "integer", "minimum": 0, "maximum": 1000 },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["command", "task", "file_write", "file_edit", "shell_exec", "network", "agent_output"]
+      }
+    },
+    "predicate": { "type": "string", "description": "dotted-path module:function reference" },
+    "remediation": { "type": "string" },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reason", "expires"],
+        "properties": {
+          "reason": { "type": "string" },
+          "expires": { "type": "string", "format": "date" },
+          "approved_by": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

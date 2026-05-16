@@ -1,0 +1,10 @@
+{
+  "id": "network-allowlist",
+  "title": "Restrict outbound network targets",
+  "category": "high",
+  "severity": "warn",
+  "priority": 700,
+  "applies_to": ["network"],
+  "predicate": "runtime.governance.predicates:network_allowlist",
+  "remediation": "Add the host to the network allowlist or use the configured proxy."
+}

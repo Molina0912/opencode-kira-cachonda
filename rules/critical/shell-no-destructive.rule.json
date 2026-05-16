@@ -1,0 +1,10 @@
+{
+  "id": "shell-no-destructive",
+  "title": "Block destructive shell commands",
+  "category": "critical",
+  "severity": "block",
+  "priority": 970,
+  "applies_to": ["shell_exec"],
+  "predicate": "runtime.governance.predicates:shell_no_destructive",
+  "remediation": "Never run rm -rf /, mkfs, fork-bomb, dd to raw block devices."
+}

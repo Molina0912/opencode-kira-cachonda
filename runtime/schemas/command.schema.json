@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adadas.local/schemas/command.schema.json",
+  "title": "Command",
+  "type": "object",
+  "required": ["id", "name", "actor", "args", "issued_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{1,63}$"
+    },
+    "actor": { "type": "string" },
+    "args": { "type": "object" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "trace_id": { "type": "string" },
+    "parent_command_id": { "type": "string" },
+    "rollback_token": { "type": "string" }
+  },
+  "additionalProperties": false
+}

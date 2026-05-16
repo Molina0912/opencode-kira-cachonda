@@ -1,0 +1,10 @@
+{
+  "id": "forbidden-filenames",
+  "title": "Reject vague catch-all filenames",
+  "category": "critical",
+  "severity": "block",
+  "priority": 980,
+  "applies_to": ["file_write"],
+  "predicate": "runtime.governance.predicates:forbidden_filename",
+  "remediation": "Use noun+purpose or verb+noun. Example: user-validator.py, authenticate-user.ts."
+}

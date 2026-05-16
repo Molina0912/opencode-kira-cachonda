@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""adadas CLI entry-point. Thin wrapper over the runtime kernel."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+# Allow running from a checkout without install.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from runtime.core.bootstrap import boot
+from runtime.core.types import CommandEnvelope
+
+
+def cmd_status(_args: argparse.Namespace) -> int:
+    kernel = boot()
+    print("agents:", ", ".join(a.ref.name for a in kernel.agents.all()))
+    print("rules:", len(list(kernel.rules.rules())))
+    print("skills:", len(kernel.skills.all()))
+    print("commands:", ", ".join(kernel.bus.list_commands()))
+    return 0
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    kernel = boot()
+    cmd = CommandEnvelope(
+        name=args.name,
+        actor=args.actor,
+        args=json.loads(args.args) if args.args else {},
+    )
+    result = kernel.bus.execute(cmd)
+    print(json.dumps(result.__dict__, default=str, indent=2))
+    return 0 if result.ok else 1
+
+
+def cmd_lint(args: argparse.Namespace) -> int:
+    kernel = boot()
+    path = Path(args.path)
+    content = path.read_text("utf-8") if path.exists() else ""
+    report = kernel.rules.evaluate("file_write", {"path": str(path), "content": content})
+    if report.ok:
+        print("OK — no violations")
+        return 0
+    for rule, outcome in report.violations:
+        print(f"BLOCK [{rule.id}] {outcome.detail}")
+    for rule, outcome in report.warnings:
+        print(f"warn  [{rule.id}] {outcome.detail}")
+    return 1 if report.violations else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="adadas")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_status = sub.add_parser("status", help="show kernel status")
+    p_status.set_defaults(func=cmd_status)
+
+    p_run = sub.add_parser("run", help="execute a command through the bus")
+    p_run.add_argument("name")
+    p_run.add_argument("--actor", default="cli")
+    p_run.add_argument("--args", help="JSON dict of args")
+    p_run.set_defaults(func=cmd_run)
+
+    p_lint = sub.add_parser("lint", help="evaluate rules against a file")
+    p_lint.add_argument("path")
+    p_lint.set_defaults(func=cmd_lint)
+
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

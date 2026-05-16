@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adadas.local/schemas/evidence.schema.json",
+  "title": "EvidencePack",
+  "type": "object",
+  "required": ["question", "summary", "findings"],
+  "properties": {
+    "question": { "type": "string", "maxLength": 500 },
+    "summary": { "type": "string", "maxLength": 2400 },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "evidence", "confidence"],
+        "properties": {
+          "claim": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "url": { "type": "string", "format": "uri" },
+                "quote": { "type": "string", "maxLength": 800 },
+                "retrieved_at": { "type": "string", "format": "date-time" },
+                "status": { "type": "string", "enum": ["ok", "unreachable", "stale"] }
+              }
+            }
+          },
+          "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

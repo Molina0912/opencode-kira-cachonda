@@ -1,0 +1,10 @@
+{
+  "id": "reasoning-mandatory",
+  "title": "Razonamiento profundo obligatorio con cada input del usuario",
+  "category": "critical",
+  "severity": "warn",
+  "priority": 1001,
+  "applies_to": ["chat"],
+  "predicate": "runtime.governance.predicates:always_warn",
+  "remediation": "Antes de ejecutar cualquier tarea, aplicar framework de razonamiento: (1) Analizar input, (2) Seleccionar técnica apropiada (CoT/ToT/ReAct), (3) Descomponer en subpasos si es complejo, (4) Ejecutar con verificación continua."
+}

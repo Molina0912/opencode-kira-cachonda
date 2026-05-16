@@ -1,0 +1,10 @@
+{
+  "id": "error-detection-mandatory",
+  "title": "Error Detection - Imports, Variables and Type Errors",
+  "category": "critical",
+  "severity": "block",
+  "priority": 999,
+  "applies_to": ["file_write", "file_edit"],
+  "predicate": "runtime.governance.predicates:validate_javascript_exports",
+  "remediation": "Fix import/export mismatches, undefined variables, and type errors before proceeding. Use LSP diagnostics as source of truth."
+}

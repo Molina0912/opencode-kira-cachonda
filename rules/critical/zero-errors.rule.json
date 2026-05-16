@@ -1,0 +1,10 @@
+{
+  "id": "zero-errors",
+  "title": "File size & complexity guardrails",
+  "category": "critical",
+  "severity": "block",
+  "priority": 1000,
+  "applies_to": ["file_write", "file_edit"],
+  "predicate": "runtime.governance.predicates:file_size_limit",
+  "remediation": "Split the file along its single responsibility. Max 150 lines."
+}
